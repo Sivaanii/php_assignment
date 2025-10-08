@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page{
+             width:360px;
+            background:#8d680d;
+            color:#222;
+            border-radius:10px;
+            box-shadow:0 8px 24px rgba(0,0,0,0.25);
+            padding:24px;
+            text-align:center;
+        }
+        input[type="button"]{
+           
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+
+        }
+        input[type="button"]:hover{
+            background-color: #362801;
+        }
+        .buttons{
+            display: flex;
+            flex-direction:column;
+            gap:10px;
+            margin-top:18px;
+            
+        }
+
+    </style>
+</head>
+<body></body>
+    
+   <div class="page">
+         <h1><u>PHP ASSIGNMENT</u></h1>
+        <div class="buttons">
+                <h3 class="">Index:</h3>
+                <input type="button" value="simple calculator" onClick="location.href='simple_calc.html'">
+                <input type="button" value="Password generator" onClick="location.href='pass_generator.html'">
+                <input type="button" value="To Do List" onClick="location.href='todolist.html'">
+                <input type="button" value="Number guessing game" onClick="location.href='number_game.html'">
+                <input type="button" value="Quiz" onClick="location.href='quiz.html'">
+        </div>
+   </div>
+</body>
+</html>

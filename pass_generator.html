@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         
+         body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .page{
+             width:360px;
+            background:#8d680d;
+            color:#222;
+            border-radius:10px;
+            box-shadow:0 8px 24px rgba(0,0,0,0.25);
+            padding:24px;
+            text-align:center;
+            align-items: center;
+            justify-content: center;
+            
+        }
+
+    h1 {
+      color: #333;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    input[type="submit"] {
+      padding: 10px;
+      font-size: 16px;
+      margin: 5px;
+      border-radius: 5px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      
+    }
+    input[type="submit"]:hover {
+      background-color: #0056b3;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    </style>
+</head>
+
+<body>
+    
+    <h1>Password generator</h1>
+    <div class="page">
+    <label for="length">Choose length:</label>
+    <input type="number" id="length" placeholder="choose between 4 and 32" min="4" max="32">
+    <br>
+    <input type="submit" value="Generate password" onclick="generatePassword()">
+    <input type="text" id="password" placeholder="password will generate here" readonly>
+    <input type="button" value="Copy Password" onclick="copyPassword()">
+    </div>
+    <script>
+        function generatePassword(){
+            const length = document.getElementById("length").value;
+            const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~`|}{[]:;?><,./-=";
+            let password = "";
+            for(let i=0, n=charset.length; i<length; ++i){
+                password += charset.charAt(Math.floor(Math.random() * n));
+            }
+            document.getElementById("password").value = password;
+        }
+
+        function copyPassword() {
+    const passwordField = document.getElementById("password");
+    passwordField.select();
+    document.execCommand("copy");
+    alert("Password copied to clipboard!");
+  }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h2{
+            text-align:center;
+            margin-bottom: 20px;
+            color: #362801;
+            font-family: Arial, sans-serif;
+        }
+        body{
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #8d680d;
+        }
+        input[type="text"]{
+            width: 300px;
+            height: 30px;
+            font-size: 16px;
+            margin-right: 10px;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+        button{
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #000000;
+            color: #ffffff;
+            
+        }
+        ul{
+            list-style-type: none;
+            padding: 0;
+            margin-top: 20px;
+            width: 300px;
+        }
+        li{
+            background-color: #f3f676;
+            margin-bottom: 10px;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        li:hover{
+            background-color: #e0e04f;
+        }
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+        
+         .tasktext {
+        flex: 1;
+        margin-right: 5px;
+        
+    }
+    .button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.completebtn {
+  background-color: #28a745;
+  color: white;
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+
+.deletebtn {
+  background-color: #dc3545;
+  color: white;
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+
+.completebtn:hover {
+  background-color: #218838;
+}
+
+.deletebtn:hover {
+  background-color: #c82333;
+}  
+
+.editbtn {
+  background-color: #ffc107;
+  color: black;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.editbtn:hover {
+  background-color: #e0a800;
+}
+    </style>
+</head>
+<body>
+    <h2>To-do list</h2>
+    <input type="text" id="taskinput" placeholder="enter a new task">
+    <br>
+    <button onclick="addTask()">Add Task</button>
+    <ul id="tasklist"> </ul>
+        <script>
+            function addTask(){
+               let taskinput = document.getElementById("taskinput").value;
+                if(taskinput===''){
+                    alert("please enter a task");
+                }
+                else{
+                    let item=document.createElement("li");
+                   let textSpan = document.createElement("span");
+                    textSpan.className = "tasktext";
+                    textSpan.innerText = taskinput;
+                    item.appendChild(textSpan);
+                    
+                    let editbtn = document.createElement("button");
+                    editbtn.innerText = "✏️";
+                    editbtn.className = "editbtn";
+                    editbtn.onclick = function () {
+                    let newText = prompt("Edit your task:", textSpan.innerText);
+                    if (newText !== null && newText.trim() !== "") {
+                        textSpan.innerText = newText;
+                    }
+                    };
+                    
+                    let completebtn= document.createElement("button");
+                    completebtn.innerText="✅";
+                    completebtn.className="completebtn";
+                    completebtn.onclick=function(){
+                        textSpan.classList.toggle("completed");
+                    };
+                    
+                    let deletebtn=document.createElement("button");
+                    deletebtn.innerText="❌";
+                    deletebtn.className="deletebtn";
+                    deletebtn.onclick=function() {
+                        item.parentNode.removeChild(item);
+                    };
+                    let buttonGroup = document.createElement("div");
+                    buttonGroup.className = "button-group";
+                    
+                    buttonGroup.appendChild(editbtn);
+                    buttonGroup.appendChild(completebtn);
+                    buttonGroup.appendChild(deletebtn);
+                    
+                    item.appendChild(buttonGroup);
+                    document.getElementById("tasklist").appendChild(item);
+                    document.getElementById("taskinput").value='';
+                }
+            }
+        </script>
+</body>
+</html>

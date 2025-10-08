@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .quiz-container {
+    
+            background: #f3f676;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            width: 350px;
+            margin-top: 40px;
+            
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .options {
+            margin-top: 20px;
+        }
+        .options button {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            background: #f1f1f1;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .options button:hover {
+            background: #d1e7fd;
+        }
+        #score {
+            font-size: 20px;
+            color: #007bff;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h2>Quiz</h2>
+        <div id="question"></div>
+        <div class="options" id="options"></div>
+        <div id="score"></div>
+    </div>
+    <script>
+        const questions = [
+            {
+                question: "What is the capital of France?",
+                options: ["Berlin", "London", "Paris", "Madrid"],
+                answer: 2
+            },
+            {
+                question: "Which planet is known as the Red Planet?",
+                options: ["Earth", "Mars", "Jupiter", "Saturn"],
+                answer: 1
+            },
+            {
+                question: "Who wrote 'Romeo and Juliet'?",
+                options: ["Charles Dickens", "William Shakespeare", "Mark Twain", "Jane Austen"],
+                answer: 1
+            },
+            {
+                question: "What is 5 + 7?",
+                options: ["10", "11", "12", "13"],
+                answer: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function showQuestion() {
+            if (currentQuestion < questions.length) {
+                document.getElementById('score').innerText = '';
+                const q = questions[currentQuestion];
+                document.getElementById('question').innerText = q.question;
+                const optionsDiv = document.getElementById('options');
+                optionsDiv.innerHTML = '';
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.innerText = opt;
+                    btn.onclick = () => checkAnswer(idx);
+                    optionsDiv.appendChild(btn);
+                });
+            } else {
+                document.getElementById('question').innerText = "Quiz Completed!";
+                document.getElementById('options').innerHTML = '';
+                document.getElementById('score').innerText = `Your score: ${score} / ${questions.length}`;
+            }
+        }
+
+        function checkAnswer(selected) {
+            if (selected === questions[currentQuestion].answer) {
+                score++;
+            }
+            currentQuestion++;
+            showQuestion();
+        }
+
+        showQuestion();
+    </script>
+</body>
+</html>
